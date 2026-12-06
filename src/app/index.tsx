@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Image,
   Pressable,
@@ -7,6 +6,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const crops = [
@@ -43,7 +43,7 @@ const recentChecks = [
 ] as const;
 
 export default function Index() {
-  const [selectedCrop, setSelectedCrop] = useState<string | null>(null);
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -71,18 +71,19 @@ export default function Index() {
 
         <View style={styles.cropList}>
           {crops.map((crop) => {
-            const isSelected = selectedCrop === crop.id;
-
             return (
               <Pressable
                 key={crop.id}
                 accessibilityRole="button"
                 accessibilityLabel={`${crop.english}, ${crop.urdu}`}
-                accessibilityState={{ selected: isSelected }}
-                onPress={() => setSelectedCrop(crop.id)}
+                onPress={() =>
+                  router.navigate({
+                    pathname: "/capture",
+                    params: { crop: crop.id },
+                  })
+                }
                 style={({ pressed }) => [
                   styles.cropCard,
-                  isSelected && styles.cropCardSelected,
                   pressed && styles.pressed,
                 ]}
               >
@@ -223,10 +224,6 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderRadius: 22,
     paddingHorizontal: 4,
-  },
-  cropCardSelected: {
-    borderColor: "#216341",
-    backgroundColor: "#F2F8F1",
   },
   pressed: {
     opacity: 0.78,
