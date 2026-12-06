@@ -95,10 +95,18 @@ export default function Capture() {
           ))}
         </View>
 
-        <View style={styles.primaryAction}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="تصویر استعمال کریں"
+          onPress={() => router.navigate("/treatment")}
+          style={({ pressed }) => [
+            styles.primaryAction,
+            pressed && styles.pressed,
+          ]}
+        >
           <Text style={styles.primaryActionText}>تصویر استعمال کریں</Text>
           <Text style={styles.primaryActionIcon}>✓</Text>
-        </View>
+        </Pressable>
 
         <View style={styles.secondaryActions}>
           <View style={styles.secondaryAction}>
