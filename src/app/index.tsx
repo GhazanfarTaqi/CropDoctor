@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { signOut } from "../../lib/auth";
 
 const crops = [
   { id: "tomato", urdu: "ٹماٹر", english: "Tomato", icon: "🍅" },
@@ -52,6 +53,16 @@ export default function Index() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.brandRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="لاگ آؤٹ"
+            onPress={signOut}
+            hitSlop={8}
+            style={({ pressed }) => [styles.logout, pressed && styles.pressed]}
+          >
+            <Text style={styles.logoutText}>لاگ آؤٹ</Text>
+          </Pressable>
+          <View style={{ flex: 1 }} />
           <Text style={styles.brandEnglish}>CropDoctor</Text>
           <Text style={styles.brandUrdu}>کراپ ڈاکٹر</Text>
           <Image
@@ -171,6 +182,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "flex-end",
     gap: 10,
+  },
+  logout: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#DDD8C4",
+    backgroundColor: "#FFFFFF",
+  },
+  logoutText: {
+    color: "#9B2C2C",
+    fontSize: 14,
+    fontWeight: "600",
+    writingDirection: "rtl",
   },
   brandEnglish: {
     color: "#53665C",
